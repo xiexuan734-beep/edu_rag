@@ -3,6 +3,7 @@
 """
 from langchain_core.prompts import PromptTemplate
 from langchain_ollama import OllamaLLM
+from langchain_openai import ChatOpenAI
 
 # 创建第一条链
 template = "我的邻居姓{lastname}，他生了个儿子，给他儿子起个名字"
@@ -12,8 +13,13 @@ first_prompt = PromptTemplate(
     template=template, )
 
 # 实例化模型
-llm = OllamaLLM(model="qwen2:0.5b")
-
+# llm = OllamaLLM(model="qwen2:0.5b")
+llm = ChatOpenAI(base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',
+                   model='qwen3.7-plus',  # 模型名称
+                   openai_api_key='sk-7d13effc1df142b9a3d30eaaf18a45a9',
+                   max_tokens=1000,
+                   temperature=0,
+                   )
 first_chain = first_prompt | llm
 
 # 创建第二条链

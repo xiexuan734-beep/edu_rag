@@ -2,11 +2,17 @@ from langchain_core.output_parsers import BaseOutputParser
 from typing import Dict, Any
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import OllamaLLM
+from langchain_openai import ChatOpenAI
 
 
 
 # 实例化模型
-model = OllamaLLM(model="deepseek-r1:1.5b",stop=["</think>"])
+model = ChatOpenAI(base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',
+                   model='qwen3.7-plus',  # 模型名称
+                   openai_api_key='sk-7d13effc1df142b9a3d30eaaf18a45a9',
+                   max_tokens=1000,
+                   temperature=0,
+                   )
 
 class CustomKeyValueParser(BaseOutputParser[Dict[str, Any]]):
     """解析形如'key: value'的文本"""

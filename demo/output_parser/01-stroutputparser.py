@@ -3,10 +3,15 @@
 """
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_ollama import OllamaLLM
+from langchain_openai import ChatOpenAI
 
 # 实例化模型
-model = OllamaLLM(model="qwen2:0.5b")
+model = ChatOpenAI(base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',
+                   model='qwen3.7-plus',  # 模型名称
+                   openai_api_key='sk-7d13effc1df142b9a3d30eaaf18a45a9',
+                   max_tokens=1000,
+                   temperature=0,
+                   )
 # 创建提示词模板
 prompt = ChatPromptTemplate.from_template("解释{topic}是什么？回答控制20字以内")
 
