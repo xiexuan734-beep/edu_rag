@@ -3,7 +3,7 @@ from langchain_core.messages import SystemMessage
 from langchain_ollama import OllamaLLM
 
 # 实例化模型
-model = OllamaLLM(model="qwen2:0.5b")
+model = OllamaLLM(model="deepseek-r1:1.5b")
 
 # 系统信息
 system_prompt = SystemMessage("你是取名专家。")

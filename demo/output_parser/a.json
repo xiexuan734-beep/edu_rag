@@ -1,0 +1,10 @@
+{
+  "name": "雷军",
+  "job_title": "企业家",
+  "age": 58,
+  "tech_skills": [
+    "Java",
+    "Python",
+    "C++"
+  ]
+}
