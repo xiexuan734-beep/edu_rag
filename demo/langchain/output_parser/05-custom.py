@@ -22,7 +22,7 @@ class CustomKeyValueParser(BaseOutputParser[Dict[str, Any]]):
         lines = text.strip().split('\n')
 
         for line in lines:
-            if ':' in line:
+            if ':' or '：' in line:
                 key, value = line.split(':', 1)
                 result[key.strip()] = value.strip()
 

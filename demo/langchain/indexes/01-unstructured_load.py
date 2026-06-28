@@ -1,7 +1,7 @@
 from langchain_unstructured import UnstructuredLoader
 
 # 创建 UnstructuredLoader 对象
-loader = UnstructuredLoader('./data/衣服属性.txt', encoding='utf-8')
+loader = UnstructuredLoader('data/衣服属性.txt', encoding='utf-8')
 docs = loader.load()
 print(f'docs-->{docs}')
 print(f'len-->{len(docs)}')
@@ -11,7 +11,7 @@ print('*' * 100)
 from langchain_community.document_loaders import TextLoader
 
 # 创建 TextLoader 对象
-loader = TextLoader('./data/衣服属性.txt', encoding='utf-8')
+loader = TextLoader('data/衣服属性.txt', encoding='utf-8')
 docs = loader.load()
 print(f'docs-->{docs}')
 print(f'len-->{len(docs)}')

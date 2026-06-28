@@ -12,3 +12,5 @@ first_chain = prompt | llm
 res = first_chain.invoke({'lastname': '王'})
 
 print( res)
+
+
